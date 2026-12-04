@@ -10,6 +10,7 @@ export type EventCardProps = {
     title: string;
     dateLabel: string;
     timeLabel: string;
+    endTimeLabel?: string;
     isRtl: boolean;
     href?: string;
     brief?: string;
@@ -17,7 +18,7 @@ export type EventCardProps = {
     image?: string;
 };
 
-export function EventCard({ title, dateLabel, timeLabel, brief, description, isRtl, href, image }: EventCardProps) {
+export function EventCard({ title, dateLabel, timeLabel, endTimeLabel, brief, description, isRtl, href, image }: EventCardProps) {
     const card = (
         <article
             className="flex w-full flex-col overflow-hidden rounded-2xl  "
@@ -70,7 +71,10 @@ export function EventCard({ title, dateLabel, timeLabel, brief, description, isR
                             className="h-5 w-5 shrink-0 opacity-50 brightness-0 invert"
                             draggable={false}
                         />
-                        <span className={isRtl ? 'font-arabic ' : 'font-sans'}>{timeLabel}</span>
+                        <span className={isRtl ? 'font-arabic ' : 'font-sans'}>
+                            {timeLabel}
+                            {endTimeLabel ? ` – ${endTimeLabel}` : ''}
+                        </span>
                     </div>
                 </div>
             </div>

@@ -46,7 +46,9 @@ export default function OrganizerBio({
     >
       <div className="relative bg-[#1C1B1B] border border-[#1C1B1B] p-5 sm:p-10 md:p-12 overflow-hidden">
         <span
-          className="hidden xl:block absolute right-6 top-0 text-7xl sm:text-8xl md:text-6xl font-serif font-extrabold text-[#E5E2E1]/10 select-none pointer-events-none leading-none"
+          className={`hidden xl:block absolute right-6 top-0 text-7xl sm:text-8xl md:text-6xl ${
+            isRtl ? "font-arabic" : "font-helvetica"
+          } font-extrabold text-[#E5E2E1]/10 select-none pointer-events-none leading-none`}
           aria-hidden="true"
         >
           99

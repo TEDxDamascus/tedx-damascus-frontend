@@ -189,10 +189,7 @@ export function Navbar({ locale, navRef }: NavbarProps) {
         { label: t("ourStory"), href: "/about/our-story" },
       ];
     }
-    return [
-      { label: t("allYears"), href },
-      ...years.map((y) => ({ label: String(y), href: `${href}?year=${y}` })),
-    ];
+    return years.map((y) => ({ label: String(y), href: `${href}?year=${y}` }));
   }
 
   const langContent = isRtl ? (

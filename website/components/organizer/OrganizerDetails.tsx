@@ -15,8 +15,14 @@ export default function OrganizerDetails({
   organizer,
   locale,
 }: OrganizerDetailsProps) {
+  const isRtl = locale === "ar";
+
   return (
-    <div className="relative w-full bg-[#101010] text-white overflow-hidden">
+    <div
+      className={`relative w-full bg-[#101010] text-white overflow-hidden ${
+        isRtl ? "font-arabic" : "font-helvetica"
+      }`}
+    >
       <OrganizerHeroPattern />
       <OrganizerProfileHero organizer={organizer} locale={locale} />
       <OrganizerBio organizer={organizer} locale={locale} />

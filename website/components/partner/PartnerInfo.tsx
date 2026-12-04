@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { PartnerViewData } from "@/lib/api/partners";
 import { getImageUrl } from "@/lib/api/client";
+import { BANNER_TITLE_CLASS, BANNER_SUBTITLE_CLASS } from "@/components/shared/bannerStyles";
 
 interface PartnerInfoProps {
   locale: "en" | "ar";
@@ -34,11 +35,11 @@ export default function PartnerInfo({ locale, partner }: PartnerInfoProps) {
             {partner.partner_ship_type}
           </span>
 
-          <h1 className="mt-6 text-white text-[36px] sm:text-[48px] xl:text-[60px] font-light whitespace-pre-line leading-tight">
+          <h1 className={["mt-6 whitespace-pre-line text-white", BANNER_TITLE_CLASS].join(" ")}>
             {partner.name}
           </h1>
 
-          <p className="mt-6 text-[#a8a8a8] text-[18px] sm:text-[20px] max-w-[750px]">
+          <p className={["mt-6 max-w-[750px] text-[#a8a8a8]", BANNER_SUBTITLE_CLASS].join(" ")}>
             {partner.short_description || partner.long_description}
           </p>
         </div>

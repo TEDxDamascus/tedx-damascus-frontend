@@ -7,6 +7,7 @@ import { getISOWeek } from 'date-fns';
 import { Navbar, Footer } from '@/components/layout';
 import { wallApi } from '@/lib/api/client';
 import { pickLocaleText } from '@/lib/utils';
+import { BANNER_TITLE_CLASS } from '@/components/shared/bannerStyles';
 
 const PATTERN_SRC = '/images/about/pattern.svg';
 const COMMENTS_SRC = '/images/add-your-line/Comments.svg';
@@ -193,7 +194,8 @@ function QuestionsListInner({ locale }: { locale: string }) {
                 </p>
                 <h1
                   className={[
-                    'text-white font-light text-4xl sm:text-5xl lg:text-[60px] leading-[1.2] tracking-[-0.5px]',
+                    BANNER_TITLE_CLASS,
+                    'text-white',
                     isRtl ? 'font-arabic text-right' : 'font-helvetica',
                   ].join(' ')}
                 >

@@ -3,12 +3,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Search } from 'lucide-react';
-import { Navbar, Footer } from '@/components/layout';
+import { Footer } from '@/components/layout';
+import { PageBanner } from '@/components/shared/PageBanner';
 import { SpeakerCard } from './SpeakerCard';
 import { speakersApi, getImageUrl } from '@/lib/api/client';
 import { speakerDetailHref } from '@/lib/speaker-slug';
-
-const PATTERN_SRC = '/images/about/pattern.svg';
 
 function toSlug(text: string): string {
   return text.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
@@ -134,72 +133,15 @@ export function SpeakersPageClient({ locale }: SpeakersPageClientProps) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-black pb-12 sm:pb-16 lg:pb-20">
-        {/* Pattern background – top */}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 z-0 overflow-hidden bg-black"
-          aria-hidden
-        >
-          <div className="relative mx-auto aspect-[1440/398] w-full max-h-[min(398px,52vh)] max-w-[1440px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={PATTERN_SRC}
-              alt=""
-              width={1440}
-              height={398}
-              className={[
-                'absolute inset-0 h-[300px] w-full select-none object-cover object-top',
-                isRtl ? 'scale-x-[-1]' : '',
-              ].join(' ')}
-              draggable={false}
-            />
-          </div>
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 top-[24%] bg-gradient-to-b from-transparent via-black/55 to-black"
-            aria-hidden
-          />
-        </div>
-
-        {/* Pattern background – bottom (mobile only) */}
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[min(220px,38vh)] overflow-hidden md:hidden"
-          aria-hidden
-        >
-          <div className="relative mx-auto h-full max-w-[1440px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={PATTERN_SRC}
-              alt=""
-              width={1440}
-              height={398}
-              className={[
-                'absolute inset-x-0 bottom-0 h-[min(320px,55vh)] w-full select-none object-cover object-bottom',
-                isRtl ? 'scale-x-[-1]' : '',
-              ].join(' ')}
-              draggable={false}
-            />
-            <div
-              className="pointer-events-none absolute inset-x-0 top-0 h-[65%] bg-gradient-to-b from-black via-black/70 to-transparent"
-              aria-hidden
-            />
-          </div>
-        </div>
-
-        <div className="relative z-10">
-          <Navbar locale={locale} />
-          <div className="mx-auto max-w-[1180px] px-[clamp(1rem,10vw,7.5rem)] pt-32 text-center sm:pt-36 lg:pt-40">
-            <h1
-              className={[
-                'font-helvetica text-4xl font-normal tracking-tight text-white sm:text-5xl',
-                isRtl ? 'font-arabic' : '',
-              ].join(' ')}
-            >
-              {t('titleWord1') && <>{t('titleWord1')} </>}
-              <span className="text-primary">{t('titleWord2')}</span>
-            </h1>
-          </div>
-        </div>
-      </section>
+      <PageBanner
+        locale={locale}
+        title={
+          <>
+            {t('titleWord1') && <>{t('titleWord1')} </>}
+            <span className="text-primary">{t('titleWord2')}</span>
+          </>
+        }
+      />
 
       <section
         className="bg-black px-[clamp(1rem,10vw,7.5rem)] pb-20 pt-16"

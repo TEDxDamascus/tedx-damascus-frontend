@@ -6,6 +6,7 @@ import Link from "next/link";
 import { OrganizerViewData } from "@/lib/api/organizers";
 import { getImageUrl } from "@/lib/api/client";
 import { PressKitShareButton } from "@/components/shared";
+import { BANNER_TITLE_CLASS } from "@/components/shared/bannerStyles";
 
 interface OrganizerProfileHeroProps {
   organizer: OrganizerViewData;
@@ -100,7 +101,7 @@ export default function OrganizerProfileHero({
 
         {/* 🌟 التفاصيل والنصوص */}
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left max-w-xl">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-wide leading-tight text-white">
+          <h1 className={[BANNER_TITLE_CLASS, "text-white", isRtl ? "font-arabic" : ""].join(" ")}>
             {organizer.name}
           </h1>
 

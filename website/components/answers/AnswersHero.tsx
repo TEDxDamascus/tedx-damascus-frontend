@@ -3,6 +3,7 @@
 import { type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Navbar } from '@/components/layout';
+import { BANNER_FEATURE_TITLE_CLASS } from '@/components/shared/bannerStyles';
 const PATTERN_SRC = '/images/about/pattern.svg';
 
 export type HistoryHeroQuestion = {
@@ -92,7 +93,8 @@ export function AnswersHero({
                 </p>
                 <h1
                   className={[
-                    'max-w-[520px] font-semibold text-2xl sm:text-3xl lg:text-[38px] lg:leading-[1.35] tracking-tight text-white mb-5',
+                    'max-w-[520px] text-white mb-5',
+                    BANNER_FEATURE_TITLE_CLASS,
                     isRtl ? 'font-arabic' : 'font-helvetica',
                   ].join(' ')}
                 >
@@ -127,7 +129,8 @@ export function AnswersHero({
                 </p>
                 <h1
                   className={[
-                    'font-helvetica max-w-[520px] font-semibold text-3xl sm:text-4xl lg:text-[42px] lg:leading-[1.30] tracking-tight mb-5',
+                    'max-w-[520px] text-white mb-5',
+                    BANNER_FEATURE_TITLE_CLASS,
                     isRtl ? 'font-arabic' : '',
                   ].join(' ')}
                 >
