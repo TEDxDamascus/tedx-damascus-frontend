@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
-import { CircularText } from './CircularText';
 import { SplitText } from './SplitText';
 import { Navbar } from '../../layout/Navbar';
 
@@ -25,10 +24,6 @@ const MOBILE_STRIPS = [
   { src: '/images/hero/slides/img3.png', offset: -16 },
   { src: '/images/hero/slides/img4.png', offset: 48  },
 ] as const;
-
-const CIRCULAR_TEXT_EN = 'Damascus where the story is told anew ...  ·  ';
-// Arabic text is repeated so it fills the circle without needing textLength (which breaks letter joining)
-const CIRCULAR_TEXT_AR = 'دمشق حيث تُروى الحكاية من جديد ...  ·  دمشق حيث تُروى الحكاية من جديد ...  ·  ';
 
 const SLIDE_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]; // easeOutQuint
 
@@ -79,8 +74,8 @@ export function HeroSection({ locale }: HeroSectionProps) {
         className={[
           'hidden sm:block absolute z-[2] overflow-hidden',
           isRtl
-            ? 'sm:right-[38%] lg:right-[42%] xl:right-[47%]'
-            : 'sm:left-[38%] lg:left-[42%] xl:left-[47%]',
+            ? 'sm:right-[38%] lg:right-[42%] xl:right-[43%]'
+            : 'sm:left-[38%] lg:left-[42%] xl:left-[43%]',
         ].join(' ')}
         style={{ top: 80, height: 711 }}
         aria-hidden
@@ -309,7 +304,7 @@ export function HeroSection({ locale }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* ── Circular scroll badge — sits at the graphic/image junction ── */}
+      {/* ── Scroll indicator — sits at the graphic/image junction ── */}
       <div
         className={[
           'absolute z-20 hidden sm:block -translate-x-1/2',
@@ -319,14 +314,6 @@ export function HeroSection({ locale }: HeroSectionProps) {
         ].join(' ')}
         style={{ top: 630, width: 174, height: 174 }}
       >
-        <CircularText
-          text={isRtl ? CIRCULAR_TEXT_AR : CIRCULAR_TEXT_EN}
-          spinDuration={20}
-          onHover="slowDown"
-          className="w-full h-full"
-        />
-
-        {/* Scroll icon — centered with CSS transforms, not hardcoded pixels */}
         <div className="absolute w-12 h-14 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
           <div className="absolute w-[16.59px] h-[25.71px] left-4 top-[15px] outline outline-[2.68px] outline-white [outline-offset:-1.34px] rounded-[8px]" />
           <div className="animate-scroll-wheel absolute w-[2.14px] h-[5.36px] left-[23.23px] top-[19px] bg-white rounded-[1px]" />

@@ -22,6 +22,7 @@ export function OrganizerDetailClient({ locale }: OrganizerDetailClientProps) {
   const params = useParams<{ id?: string }>();
   const id = resolveOrganizerId(pathname, searchParams.get('id'), params.id);
   const lang = locale === 'ar' ? 'ar' : 'en';
+  const fontClass = lang === 'ar' ? 'font-arabic' : 'font-helvetica';
 
   const [organizer, setOrganizer] = useState<OrganizerViewData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -48,7 +49,7 @@ export function OrganizerDetailClient({ locale }: OrganizerDetailClientProps) {
       <div className="flex min-h-[60vh] flex-col bg-[#101010]">
         <Navbar locale={locale} />
         <div className="flex flex-1 items-center justify-center">
-          <span className="animate-pulse font-helvetica text-white/50">Loading...</span>
+          <span className={`animate-pulse ${fontClass} text-white/50`}>Loading...</span>
         </div>
       </div>
     );
@@ -59,7 +60,7 @@ export function OrganizerDetailClient({ locale }: OrganizerDetailClientProps) {
       <div className="flex min-h-[60vh] flex-col bg-[#101010]">
         <Navbar locale={locale} />
         <div className="flex flex-1 items-center justify-center">
-          <span className="font-helvetica text-white/50">
+          <span className={`${fontClass} text-white/50`}>
             Could not load organizer. Please try again later.
           </span>
         </div>

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Navbar } from '@/components/layout/Navbar';
+import { PageBanner } from '@/components/shared/PageBanner';
 import { teamApi, getImageUrl, type TeamMemberApiData } from '@/lib/api/client';
 import { pickLocaleText } from '@/lib/utils';
 import { TeamCard } from './TeamCard';
@@ -55,38 +55,14 @@ export function TeamPage({ locale }: TeamPageProps) {
 
   return (
     <section className="relative overflow-hidden bg-page-bg" dir={isRtl ? 'rtl' : 'ltr'}>
-      {/* ── Hero ── */}
-      <div className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 z-0 select-none opacity-60" aria-hidden>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/about/pattern.svg"
-            alt=""
-            className="h-full w-full object-cover object-center"
-            draggable={false}
-            loading="lazy"
-          />
-        </div>
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 z-0 h-2/3 bg-[linear-gradient(to_bottom,#101010_0%,rgba(16,16,16,0.6)_55%,transparent_100%)]"
-          aria-hidden
-        />
-
-        <div className="relative z-10">
-          <Navbar locale={locale} />
-
-          <div className="mx-auto max-w-[900px] px-6 pb-24 pt-40 text-center lg:pt-48">
-            <h1
-              className={[
-                'font-helvetica text-[36px] font-normal leading-[1.2] text-white lg:text-[57px]',
-                isRtl ? 'font-arabic' : '',
-              ].join(' ')}
-            >
-              {t('heroTitleBefore')} <span className="text-primary">{t('heroTitleHighlight')}</span>
-            </h1>
-          </div>
-        </div>
-      </div>
+      <PageBanner
+        locale={locale}
+        title={
+          <>
+            {t('heroTitleBefore')} <span className="text-primary">{t('heroTitleHighlight')}</span>
+          </>
+        }
+      />
 
       {/* ── Our Team grid ── */}
       <div className="relative z-10 mx-auto max-w-[1200px] px-6 pb-16">

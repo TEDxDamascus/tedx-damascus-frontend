@@ -41,7 +41,7 @@ export default function StatsSection({ locale }: StatsSectionProps) {
   return (
     <div className="mx-auto max-w-[1120px] px-4 mb-[64px]">
       <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-center justify-center gap-6 sm:gap-8 lg:gap-[38px]"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 items-center justify-center gap-6 sm:gap-8 lg:gap-[38px] font-helvetica"
         dir={isRtl ? 'rtl' : 'ltr'}
         initial="hidden"
         whileInView="visible"

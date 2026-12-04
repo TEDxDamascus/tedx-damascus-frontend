@@ -178,7 +178,7 @@ export function AddYourLine({ locale }: AddYourLineProps) {
       .catch(() => setVpnBlocked(true));
   }, [locale]);
 
-  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
     setMessage(sanitizeMessage(e.target.value));
   }
 
@@ -289,25 +289,25 @@ export function AddYourLine({ locale }: AddYourLineProps) {
           <form
             onSubmit={handleSubmit}
             className={[
-              'relative z-10 flex items-end gap-[9px]',
+              'relative z-10 flex w-fit max-w-full items-end gap-[9px]',
               'lg:absolute lg:top-[190px] lg:left-1/2 lg:-translate-x-1/2',
             ].join(' ')}
           >
-            <div className={`flex flex-col gap-[6px] w-[240px] sm:w-[300px] lg:w-[360px] ${isRtl ? 'items-end' : 'items-start'}`}>
+            <div className={`flex min-w-0 flex-col gap-[6px] w-[240px] sm:w-[300px] lg:w-[360px] ${isRtl ? 'items-end' : 'items-start'}`}>
               {!submitted && (
-                <input
-                  type="text"
+                <textarea
                   value={message}
                   onChange={handleChange}
                   placeholder={t('inputPlaceholder')}
                   maxLength={MAX_CHARS}
                   autoComplete="off"
+                  rows={1}
                   className={[
                     'bg-transparent border-0 border-b border-white text-white pb-1',
                     'outline-none focus:outline-none focus-visible:outline-none',
                     'focus:ring-0 focus:ring-offset-0 focus:border-white',
                     'text-[20px] font-medium leading-[1.2] tracking-[0.15px]',
-                    'placeholder:text-white/60 w-full',
+                    'placeholder:text-white/60 w-full min-w-0 break-words resize-none',
                     'font-helvetica',
                   ].join(' ')}
                 />

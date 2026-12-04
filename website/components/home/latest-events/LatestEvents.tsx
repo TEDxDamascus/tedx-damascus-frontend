@@ -197,11 +197,11 @@ export function LatestEvents({ locale }: LatestEventsProps) {
       {/* ── Desktop ── */}
       <div className="hidden lg:flex w-full flex-col px-[clamp(2rem,6vw,7.5rem)]">
         <div className="mb-12 flex items-end justify-between gap-8">
-          <div className="flex max-w-[420px] flex-col items-start text-start">
+          <div className="flex max-w-none flex-col items-start text-start">
             <h2 className="font-helvetica text-[40px] xl:text-[48px] font-normal leading-[1.2] text-white">
               {t('title')}
             </h2>
-            <p className="mt-3 font-helvetica text-[15px] xl:text-[16px] font-medium leading-[1.4] tracking-[0.15px] text-[#a8a8a8]">
+            <p className={`mt-3 font-helvetica text-[15px] xl:text-[16px] font-medium leading-[1.4] tracking-[0.15px] text-[#a8a8a8] ${isRtl ? '' : 'whitespace-nowrap'}`}>
               {t('subtitle')}
             </p>
           </div>

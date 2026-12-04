@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { Footer } from '@/components/layout/Footer';
+import { BANNER_TITLE_CLASS } from '@/components/shared/bannerStyles';
 import { FormHero } from './FormHero';
 import { getFormSchema } from '@/lib/api/forms-schema';
 import { translateApiError } from '@/lib/forms-error-i18n';
@@ -188,7 +189,11 @@ export function SpeakerForm({ locale }: { locale: string }) {
   // heroTitle only rendered when we have the real form name from the API
   const heroTitle = (
     <span
-      className="font-helvetica font-light text-[#f1f1f1] text-2xl sm:text-4xl md:text-[52px] lg:text-[60px] leading-tight text-center block"
+      className={[
+        BANNER_TITLE_CLASS,
+        'text-white text-center block',
+        locale === 'ar' ? 'font-arabic' : '',
+      ].join(' ')}
       dir="rtl"
     >
       {schema.name?.ar || schema.name?.en}

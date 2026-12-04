@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { PressKitShareButton } from '@/components/shared';
+import { BANNER_TITLE_CLASS } from '@/components/shared/bannerStyles';
 
 const SPEAKER_PLACEHOLDER = '/images/speakers/Background.png';
 const PATTERN_SRC = '/images/about/pattern.svg';
@@ -135,8 +136,8 @@ export function SpeakerDetailHeader({
           >
             <h1
               className={[
-                'text-primary font-bold leading-tight',
-                'text-4xl sm:text-5xl lg:text-[54px]',
+                BANNER_TITLE_CLASS,
+                'text-primary font-bold',
                 isRtl ? 'font-arabic' : 'font-helvetica',
               ].join(' ')}
             >

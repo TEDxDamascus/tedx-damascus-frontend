@@ -6,8 +6,8 @@ import { localizeField } from './EventDetailsClient';
 function LocationIcon() {
   return (
     <svg width="16" height="24" viewBox="0 0 16 24" fill="none" aria-hidden>
-      <path d="M8 1C4.134 1 1 4.134 1 8c0 5.25 7 15 7 15s7-9.75 7-15c0-3.866-3.134-7-7-7z" stroke="#e62b1e" strokeWidth="1.5" />
-      <circle cx="8" cy="8" r="2.5" stroke="#e62b1e" strokeWidth="1.5" />
+      <path d="M8 1C4.134 1 1 4.134 1 8c0 5.25 7 15 7 15s7-9.75 7-15c0-3.866-3.134-7-7-7z" stroke="#EB0028" strokeWidth="1.5" />
+      <circle cx="8" cy="8" r="2.5" stroke="#EB0028" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -15,8 +15,8 @@ function LocationIcon() {
 function EmailIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
-      <rect x="1" y="4" width="18" height="13" rx="2" stroke="#e62b1e" strokeWidth="1.5" />
-      <path d="M1 7l9 6 9-6" stroke="#e62b1e" strokeWidth="1.5" />
+      <rect x="1" y="4" width="18" height="13" rx="2" stroke="#EB0028" strokeWidth="1.5" />
+      <path d="M1 7l9 6 9-6" stroke="#EB0028" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -26,10 +26,10 @@ function PhoneIcon() {
     <svg width="18" height="22" viewBox="0 0 18 22" fill="none" aria-hidden>
       <path
         d="M3.5 1h11a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z"
-        stroke="#e62b1e"
+        stroke="#EB0028"
         strokeWidth="1.5"
       />
-      <circle cx="9" cy="18" r="1" fill="#e62b1e" />
+      <circle cx="9" cy="18" r="1" fill="#EB0028" />
     </svg>
   );
 }
@@ -37,8 +37,8 @@ function PhoneIcon() {
 function MapPinIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
-      <path d="M10 1C6.134 1 3 4.134 3 8c0 4.9 7 11 7 11s7-6.1 7-11c0-3.866-3.134-7-7-7z" fill="white" />
-      <circle cx="10" cy="8" r="2.5" fill="#e62b1e" />
+      <path d="M10 1C6.134 1 3 4.134 3 8c0 4.9 7 11 7 11s7-6.1 7-11c0-3.866-3.134-7-7-7z" fill="#EB0028" />
+      <circle cx="10" cy="8" r="2.5" fill="#121212" />
     </svg>
   );
 }
@@ -86,7 +86,7 @@ function MapPlaceholder() {
       <button
         type="button"
         aria-label="View on map"
-        className="relative z-10 flex h-12 w-12 items-center justify-center bg-primary transition-opacity hover:opacity-90"
+        className="relative z-10 flex h-12 w-12 items-center justify-center bg-[#121212] transition-opacity hover:opacity-90"
       >
         <MapPinIcon />
       </button>

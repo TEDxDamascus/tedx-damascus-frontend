@@ -81,6 +81,7 @@ export function Footer({ locale }: FooterProps) {
   const isRtl = locale === 'ar';
 
   const [email, setEmail]           = useState('');
+  const [isEmailValid, setIsEmailValid] = useState(false);
   const [submitted, setSubmitted]   = useState(false);
   const [loading, setLoading]       = useState(false);
   const [showDialog, setShowDialog] = useState(false);
@@ -93,7 +94,7 @@ export function Footer({ locale }: FooterProps) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email || loading) return;
+    if (!isEmailValid || loading) return;
 
     setLoading(true);
     try {
@@ -103,6 +104,7 @@ export function Footer({ locale }: FooterProps) {
     } finally {
       setLoading(false);
       setEmail('');        // Clear the field so the user can type again
+      setIsEmailValid(false);
       setSubmitted(true);
       setShowDialog(true);
     }
@@ -154,7 +156,10 @@ export function Footer({ locale }: FooterProps) {
                   type="email"
                   required
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setIsEmailValid(e.currentTarget.validity.valid);
+                  }}
                   disabled={loading}
                   placeholder={submitted ? t('submitted') : t('emailLabel')}
                   className="footer-input font-helvetica bg-transparent text-base font-normal leading-6 tracking-[0.15px] text-black placeholder:text-black/80 disabled:opacity-60 flex-1 min-w-0 pb-2 focus:ring-0 focus:shadow-none"
@@ -162,10 +167,10 @@ export function Footer({ locale }: FooterProps) {
                 />
                 <motion.button
                   type="submit"
-                  disabled={loading}
-                  whileHover={{ opacity: 0.85 }}
+                  disabled={loading || !isEmailValid}
+                  whileHover={isEmailValid && !loading ? { opacity: 0.85 } : undefined}
                   whileTap={{ scale: 0.97 }}
-                  className="font-helvetica shrink-0 bg-[#101010] text-[#F1F1F1] px-6 py-4 text-base font-normal leading-6 tracking-[0.15px] disabled:opacity-60 transition-opacity"
+                  className="font-helvetica shrink-0 bg-[#101010] text-[#F1F1F1] px-6 py-4 text-base font-normal leading-6 tracking-[0.15px] disabled:opacity-75 transition-opacity"
                 >
                   {loading ? '…' : t('subscribe')}
                 </motion.button>
@@ -273,7 +278,10 @@ export function Footer({ locale }: FooterProps) {
                 type="email"
                 required
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setIsEmailValid(e.currentTarget.validity.valid);
+                }}
                 disabled={loading}
                 placeholder={submitted ? t('submitted') : t('emailLabel')}
                 className="footer-input font-sans bg-transparent w-full text-base text-black placeholder:text-black/80 disabled:opacity-60 pb-2 focus:ring-0 focus:shadow-none"
@@ -281,10 +289,10 @@ export function Footer({ locale }: FooterProps) {
               />
               <motion.button
                 type="submit"
-                disabled={loading}
-                whileHover={{ opacity: 0.85 }}
+                disabled={loading || !isEmailValid}
+                whileHover={isEmailValid && !loading ? { opacity: 0.85 } : undefined}
                 whileTap={{ scale: 0.97 }}
-                className="font-sans font-bold bg-black text-white uppercase self-start disabled:opacity-60 transition-opacity tracking-[1.2px] text-xs leading-4 py-3 px-10"
+                className="font-sans font-bold bg-black text-white uppercase self-start disabled:opacity-75 transition-opacity tracking-[1.2px] text-xs leading-4 py-3 px-10"
               >
                 {loading ? '…' : t('subscribe')}
               </motion.button>

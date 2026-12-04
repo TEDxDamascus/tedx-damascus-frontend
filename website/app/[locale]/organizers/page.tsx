@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState, use } from "react";
-import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import OrganizersHero from "@/components/organizers/OrganizersHero";
 import OrganizersGrid from "@/components/organizers/OrganizersGrid";
@@ -63,9 +62,11 @@ export default function OrganizersPage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen bg-[#101010] text-white flex flex-col justify-between">
-      <Navbar locale={locale} />
-
-      <div className="flex-1">
+      <div
+        className={`flex-1 ${
+          locale === "ar" ? "font-arabic" : "font-helvetica"
+        }`}
+      >
         <OrganizersHero locale={locale} />
         <div className="mx-auto w-full px-6 md:px-12 pb-20">
           {loading ? (

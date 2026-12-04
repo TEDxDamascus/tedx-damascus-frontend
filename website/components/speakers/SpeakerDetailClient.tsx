@@ -28,7 +28,7 @@ interface ApiSpeakerDetail {
   description?: LocaleString;
   slug?: LocaleString;
   speaker_image?: string;
-  social_links?: string[];
+  social_links?: (string | null)[] | null;
   contact_info?: ContactInfo;
   gallery?: string[];
   video_link?: string | string[];
@@ -47,12 +47,15 @@ function toSlug(text: string): string {
 }
 
 function parseSocialLinks(
-  links: string[] = [],
+  links: (string | null)[] | null = [],
   contactInfo?: ContactInfo
 ): { linkedin?: string; facebook?: string; email?: string } {
-  const linkedin = links.find((l) => l.toLowerCase().includes('linkedin.com'));
-  const facebook = links.find((l) => l.toLowerCase().includes('facebook.com'));
-  const emailFromLinks = links.find(
+  const validLinks = (links ?? []).filter(
+    (link): link is string => typeof link === 'string' && Boolean(link.trim())
+  );
+  const linkedin = validLinks.find((l) => l.toLowerCase().includes('linkedin.com'));
+  const facebook = validLinks.find((l) => l.toLowerCase().includes('facebook.com'));
+  const emailFromLinks = validLinks.find(
     (l) => l.startsWith('mailto:') || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(l)
   );
   const email = emailFromLinks ?? contactInfo?.email;

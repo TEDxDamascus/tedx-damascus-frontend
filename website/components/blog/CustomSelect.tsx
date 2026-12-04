@@ -8,6 +8,7 @@ interface CustomSelectProps {
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
   placeholder?: string;
+  isPlaceholder?: boolean;
   isRtl?: boolean;
   className?: string;
 }
@@ -17,6 +18,7 @@ export function CustomSelect({
   onChange,
   options,
   placeholder,
+  isPlaceholder = false,
   isRtl = false,
   className = '',
 }: CustomSelectProps) {
@@ -139,7 +141,11 @@ export function CustomSelect({
         `}
         aria-haspopup="true"
       >
-        <span className="truncate text-sm md:text-base">
+        <span
+          className={`truncate text-sm md:text-base ${
+            isPlaceholder ? 'text-gray-400' : 'text-white'
+          }`}
+        >
           {selectedOption?.label || placeholder}
         </span>
         <ChevronDown
