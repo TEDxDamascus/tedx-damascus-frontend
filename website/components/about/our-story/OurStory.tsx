@@ -120,9 +120,10 @@ const MILESTONE_IMAGES: Array<{ front: string; middle: string; back?: string; in
     back: '/images/about/our-story/bg-1-19.png',
   },
   {
-    // TEDxDamascus 2026: the stage key-visual contained on top of its own blurred backdrop.
+    // TEDxDamascus 2026: the stage key-visual layered with two event-image backdrops.
     front: '/images/about/our-story/section 20.png',
-    middle: '/images/about/our-story/bg-20.png',
+    middle: '/images/about/our-story/bg-2-20.png',
+    back: '/images/about/our-story/bg-1-20.png',
   },
 ];
 
@@ -400,14 +401,14 @@ export function OurStory({ locale }: OurStoryProps) {
                       middle={m.middleImage}
                       back={m.backImage}
                       flip={flip}
-                      noRotate={i === 3 || i === 5 || i === 7 || i === 8 || i === 9 || i === 10 || i === 11 || i === 12 || i === 13 || i === 19}
-                      containFront={i === 5 || i === 8 || i === 9 || i === 12 || i === 13 || i === 15 || i === 16 || i === 17 || i === 18}
+                      noRotate={i === 3 || i === 5 || i === 7 || i === 8 || i === 9 || i === 10 || i === 11 || i === 12 || i === 13}
+                      containFront={i === 5 || i === 8 || i === 9 || i === 12 || i === 13 || i === 15 || i === 16 || i === 17 || i === 18 || i === 19}
                       frontScale={i === 5 ? 'scale-[1.2]' : i === 8 ? 'scale-[1.35]' : i === 9 ? 'object-bottom scale-[1.05]' : i === 12 ? 'scale-[1.5]' : i === 19 ? 'scale-[1.2]' : undefined}
-                      frontRotate={i === 15 || i === 16 || i === 17 || i === 18 ? (flip ? 'rotate-[3deg]' : '-rotate-[3deg]') : undefined}
-                      peekOffset={i === 6 ? 10 : i === 14 || i === 15 || i === 16 || i === 17 || i === 18 ? 14 : 6}
+                      frontRotate={i === 15 || i === 16 || i === 17 || i === 18 || i === 19 ? (flip ? 'rotate-[3deg]' : '-rotate-[3deg]') : undefined}
+                      peekOffset={i === 6 ? 10 : i === 14 || i === 15 || i === 16 || i === 17 || i === 18 || i === 19 ? 14 : 6}
                       wide={i === 7 || i === 9 || i === 10 || i === 11 || i === 13 || i === 15 || i === 16 || i === 17 || i === 18 || i === 19}
                       bgTop={i === 9}
-                      bgScale={i === 9 ? 'scale-[0.95]' : i === 12 ? 'scale-x-[1.8]' : i === 13 ? 'opacity-0' : i === 19 ? 'scale-[1.05]' : 'scale-x-[1.4]'}
+                      bgScale={i === 9 ? 'scale-[0.95]' : i === 12 ? 'scale-x-[1.8]' : i === 13 ? 'opacity-0' : 'scale-x-[1.4]'}
                       cardBg={i === 13 ? 'bg-[#1a1a1a]' : undefined}
                       roundedClass={i === 9 ? 'rounded-2xl rounded-tr-[48px]' : 'rounded-2xl'}
                       onImageClick={() => setLightboxIndex(i)}

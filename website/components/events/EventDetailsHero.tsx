@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Navbar } from '@/components/layout';
+import { BANNER_TITLE_CLASS } from '@/components/shared/bannerStyles';
 import { getImageUrl } from '@/lib/api/client';
 import type { ApiEventDetail } from './EventDetailsClient';
 import { localizeField } from './EventDetailsClient';
@@ -79,9 +80,9 @@ function formatDate(dateStr: string | undefined, locale: string): string {
 function CalendarIcon() {
   return (
     <svg width="18" height="20" viewBox="0 0 18 20" fill="none" aria-hidden>
-      <rect x="1" y="3" width="16" height="16" rx="2" stroke="white" strokeWidth="1.5" />
-      <path d="M1 8h16" stroke="white" strokeWidth="1.5" />
-      <path d="M5 1v4M13 1v4" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="1" y="3" width="16" height="16" rx="2" stroke="#EB0028" strokeWidth="1.5" />
+      <path d="M1 8h16" stroke="#EB0028" strokeWidth="1.5" />
+      <path d="M5 1v4M13 1v4" stroke="#EB0028" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   );
 }
@@ -91,10 +92,10 @@ function LocationIcon() {
     <svg width="16" height="20" viewBox="0 0 16 20" fill="none" aria-hidden>
       <path
         d="M8 1C4.686 1 2 3.686 2 7c0 4.5 6 12 6 12s6-7.5 6-12c0-3.314-2.686-6-6-6z"
-        stroke="white"
+        stroke="#EB0028"
         strokeWidth="1.5"
       />
-      <circle cx="8" cy="7" r="2" stroke="white" strokeWidth="1.5" />
+      <circle cx="8" cy="7" r="2" stroke="#EB0028" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -153,34 +154,29 @@ export function EventDetailsHero({ locale, slug: _slug, event }: EventDetailsHer
         <div className="flex flex-col gap-8">
 
           {/* Brief as main title — text before ":" in primary, rest in white */}
-          <div className="flex flex-col leading-none">
+          <h1
+            className={[
+              'flex flex-col',
+              BANNER_TITLE_CLASS,
+              'text-white',
+              isRtl ? 'font-arabic' : '',
+            ].join(' ')}
+          >
             {briefColonIdx !== -1 ? (
               <>
-                <span className={[
-                  'font-helvetica font-bold uppercase text-primary',
-                  'text-[32px] leading-[1.15] tracking-[-0.25px]',
-                  'sm:text-[44px] lg:text-[57px] lg:leading-[64px]',
-                ].join(' ')}>
+                <span className="font-bold uppercase text-primary">
                   {briefRaw.slice(0, briefColonIdx + 1)}
                 </span>
-                <span className={[
-                  'font-helvetica font-light uppercase text-white',
-                  'text-[30px] leading-[1.2] tracking-[-0.5px]',
-                  'sm:text-[44px] lg:text-[60px]',
-                ].join(' ')}>
+                <span className="font-light uppercase text-white">
                   {briefRaw.slice(briefColonIdx + 1).trim()}
                 </span>
               </>
             ) : (
-              <span className={[
-                'font-helvetica font-light uppercase text-white',
-                'text-[30px] leading-[1.2] tracking-[-0.5px]',
-                'sm:text-[44px] lg:text-[60px]',
-              ].join(' ')}>
+              <span className="font-light uppercase text-white">
                 {briefRaw}
               </span>
             )}
-          </div>
+          </h1>
 
           {/* Date + Location */}
           <div className="flex flex-wrap gap-6 pt-2">

@@ -15,7 +15,11 @@ export default function OrganizersGrid({
 }: OrganizersGridProps) {
   if (!organizers || organizers.length === 0) {
     return (
-      <div className="text-center py-20 text-gray-500 font-sans">
+      <div
+        className={`text-center py-20 text-gray-500 ${
+          locale === "ar" ? "font-arabic" : "font-helvetica"
+        }`}
+      >
         No organizers found.
       </div>
     );

@@ -20,3 +20,9 @@ export { PressKitShareButton } from './PressKitShareButton';
 
 export { ImageLightbox } from './ImageLightbox';
 
+export {
+  BANNER_TITLE_CLASS,
+  BANNER_FEATURE_TITLE_CLASS,
+  BANNER_SUBTITLE_CLASS,
+} from './bannerStyles';
+

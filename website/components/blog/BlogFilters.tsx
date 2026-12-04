@@ -91,6 +91,7 @@ export function BlogFilters({
           onChange={handleCategoryChange}
           options={categoryOptions}
           placeholder={isRtl ? 'جميع الفئات' : 'All Categories'}
+          isPlaceholder={selectedCategory === 'all'}
           isRtl={isRtl}
         />
       </div>
@@ -102,6 +103,7 @@ export function BlogFilters({
           onChange={handleLanguageChange}
           options={LANGUAGES}
           placeholder={isRtl ? 'جميع اللغات' : 'All Languages'}
+          isPlaceholder={selectedLanguage === 'all'}
           isRtl={isRtl}
         />
       </div>

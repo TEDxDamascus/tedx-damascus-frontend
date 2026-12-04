@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { partnersApi, PartnerData, PartnerViewData } from "@/lib/api/partners";
 import { getLang } from "@/mappers/partner.mapper";
-import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import PartnersHero from "@/components/partners/PartnersHero";
 import BecomePartner from "@/components/partners/BecomePartner";
@@ -126,8 +125,6 @@ export default function PartnersPageClient({ locale }: Props) {
 
   return (
     <main className="min-h-screen bg-[#101010] text-white flex flex-col justify-between">
-      <Navbar locale={locale} />
-
       <PartnersHero locale={locale} />
 
       <div className="mx-auto w-full px-6 md:px-12 pb-20 flex flex-col gap-12">

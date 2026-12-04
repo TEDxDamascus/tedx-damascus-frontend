@@ -12,7 +12,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { alternates: buildLanguageAlternates('/home', locale) };
 }
 import { HeroSection } from '@/components/home/hero';
-import { CallForVoices } from '@/components/home/call-for-voices';
 import { UsSection } from '@/components/home/us-section';
 import { AddYourLine } from '@/components/home/add-your-line';
 import { AboutTEDx } from '@/components/home/about-tedx';
@@ -32,10 +31,6 @@ export default async function HomePage({ params }: Props) {
       <HeroSection locale={locale} />
 
       <LatestEvents locale={locale} />
-
-      <Suspense>
-        <CallForVoices locale={locale} />
-      </Suspense>
 
       <UsSection locale={locale} />
       <AddYourLine locale={locale} />

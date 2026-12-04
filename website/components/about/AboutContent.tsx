@@ -82,7 +82,7 @@ export function AboutContent({ locale }: AboutContentProps) {
         {/* Section 2 - About TEDx */}
         <section className="mb-[64px] grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-[48px]">
           <motion.div
-            className="order-2 lg:order-1 max-w-[536px]"
+            className="order-2 lg:order-2 max-w-[536px]"
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
@@ -97,7 +97,7 @@ export function AboutContent({ locale }: AboutContentProps) {
             </p>
           </motion.div>
           <motion.div
-            className="order-1 lg:order-2 max-w-[536px]"
+            className="order-1 lg:order-1 max-w-[536px]"
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
@@ -116,7 +116,7 @@ export function AboutContent({ locale }: AboutContentProps) {
          {/* Section 3 - About TED */}
         <section className="mb-[64px] grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-[48px]">
           <motion.div
-            className={isRtl ? 'order-2' : 'order-1'}
+            className={isRtl ? 'order-2' : 'order-2'}
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}
@@ -132,7 +132,7 @@ export function AboutContent({ locale }: AboutContentProps) {
             </div>
           </motion.div>
           <motion.div
-            className={isRtl ? 'order-1' : 'order-2'}
+            className={isRtl ? 'order-1' : 'order-1'}
             initial="hidden"
             whileInView="visible"
             viewport={viewportConfig}

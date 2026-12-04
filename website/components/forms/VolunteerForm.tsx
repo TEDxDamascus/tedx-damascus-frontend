@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Footer } from '@/components/layout/Footer';
+import { BANNER_TITLE_CLASS } from '@/components/shared/bannerStyles';
 import { TextInput, Select, MultipleChoice, FileUpload } from '@/components/shared';
 import { FormHero } from './FormHero';
 import { StepIndicator } from './StepIndicator';
@@ -326,7 +327,13 @@ export function VolunteerForm({ locale }: { locale: string }) {
   };
 
   const title = (
-    <span className="font-helvetica font-light text-[#f1f1f1] text-2xl sm:text-4xl md:text-[52px] lg:text-[60px] leading-tight text-center block">
+    <span
+      className={[
+        BANNER_TITLE_CLASS,
+        'text-white text-center block',
+        locale === 'ar' ? 'font-arabic' : '',
+      ].join(' ')}
+    >
       {t('heroTitle')}
     </span>
   );

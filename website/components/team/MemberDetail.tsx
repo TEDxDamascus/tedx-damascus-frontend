@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useParams, usePathname, useSearchParams } from 'next/navigation';
 import { Navbar } from '@/components/layout/Navbar';
 import { PressKitShareButton } from '@/components/shared';
+import { BANNER_TITLE_CLASS } from '@/components/shared/bannerStyles';
 import { teamApi, getImageUrl, type TeamMemberApiData } from '@/lib/api/client';
 import { pickLocaleText } from '@/lib/utils';
 import { resolveTeamMemberKey, toMemberSlug } from '@/lib/team-member';
@@ -170,7 +171,8 @@ export function MemberDetail({ locale }: MemberDetailProps) {
 
                 <h1
                   className={[
-                    'font-helvetica text-[40px] font-normal uppercase leading-[1.1] text-white lg:text-[57px]',
+                    BANNER_TITLE_CLASS,
+                    'text-white uppercase',
                     isRtl ? 'font-arabic' : '',
                   ].join(' ')}
                 >
